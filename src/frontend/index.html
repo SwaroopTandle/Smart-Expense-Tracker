@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartExpense · Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide-static/0.400.0/font/lucide.min.css" onerror="this.remove()">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn mobile-only" id="menuToggle" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <div class="brand">
+      <span class="brand-name">SmartExpense</span>
+    </div>
+  </div>
+
+  <div class="topbar-search">
+    <svg viewBox="0 0 24 24" width="16" height="16" class="search-icon"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="text" id="globalSearch" placeholder="Search expenses, categories, notes…" autocomplete="off">
+  </div>
+
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark mode">
+      <svg id="iconSun" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg id="iconMoon" viewBox="0 0 24 24" width="19" height="19" style="display:none"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="expenses">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8" fill="none" rx="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Expenses</span>
+      </button>
+      <button class="nav-item" data-view="budget">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        <span>Budget</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.9 2.9l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6V21a2 2 0 11-4 0v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.9-2.9l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H3a2 2 0 110-4h.2a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.9-2.9l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.6V3a2 2 0 114 0v.2a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.9 2.9l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.6 1H21a2 2 0 110 4h-.2a1.7 1.7 0 00-1.6 1z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="mini-budget" id="miniBudget">
+        <div class="mini-budget-head">
+          <span>Monthly budget</span>
+          <span id="miniBudgetPct">0%</span>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill" id="miniBudgetFill"></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtle">A quick look at where your money is going.</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="card summary-card">
+          <div class="summary-icon icon-violet">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <div class="summary-label">Total expenses</div>
+          <div class="summary-value mono" id="statTotal">₹0</div>
+          <div class="summary-sub" id="statTotalSub">across all time</div>
+        </div>
+        <div class="card summary-card">
+          <div class="summary-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8" fill="none" rx="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="summary-label">Total transactions</div>
+          <div class="summary-value mono" id="statCount">0</div>
+          <div class="summary-sub" id="statCountSub">recorded expenses</div>
+        </div>
+        <div class="card summary-card">
+          <div class="summary-icon icon-amber">
+            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="summary-label">This month</div>
+          <div class="summary-value mono" id="statMonth">₹0</div>
+          <div class="summary-sub" id="statMonthSub">so far</div>
+        </div>
+        <div class="card summary-card">
+          <div class="summary-icon icon-green">
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          </div>
+          <div class="summary-label">Remaining budget</div>
+          <div class="summary-value mono" id="statRemaining">₹0</div>
+          <div class="summary-sub" id="statRemainingSub">of monthly limit</div>
+        </div>
+      </div>
+
+      <div class="dash-lower">
+        <div class="card budget-card">
+          <div class="budget-card-head">
+            <h3>Monthly budget</h3>
+            <span class="pill" id="budgetPill">On track</span>
+          </div>
+          <div class="budget-ring-wrap">
+            <svg viewBox="0 0 140 140" class="budget-ring">
+              <circle cx="70" cy="70" r="58" class="ring-track"/>
+              <circle cx="70" cy="70" r="58" class="ring-fill" id="ringFill"/>
+            </svg>
+            <div class="budget-ring-center">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-label">used</div>
+            </div>
+          </div>
+          <div class="budget-figures mono">
+            <span id="budgetSpent">₹0</span>
+            <span class="subtle">/</span>
+            <span id="budgetLimit">₹20,000</span>
+          </div>
+        </div>
+
+        <div class="card recent-card">
+          <div class="budget-card-head">
+            <h3>Recent activity</h3>
+            <button class="link-btn" data-view-link="expenses">View all</button>
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- EXPENSES ---------- -->
+    <section class="view" id="view-expenses">
+      <div class="view-head">
+        <div>
+          <h1>Expenses</h1>
+          <p class="subtle">Every rupee, accounted for.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="expAddBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Add expense
+        </button>
+      </div>
+
+      <div class="card filter-bar">
+        <div class="filter-field grow">
+          <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" id="filterSearch" placeholder="Search expenses…">
+        </div>
+        <select id="filterCategory" class="filter-field select"></select>
+        <input type="date" id="filterStart" class="filter-field date" title="From date">
+        <select id="sortBy" class="filter-field select">
+          <option value="date">Sort: Date</option>
+          <option value="amount">Sort: Amount</option>
+          <option value="category">Sort: Category</option>
+        </select>
+        <button class="icon-btn" id="sortDirBtn" title="Toggle sort direction">
+          <svg viewBox="0 0 24 24" width="16" height="16" id="sortDirIcon"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <div id="expenseListWrap">
+        <div id="expenseList" class="expense-list"></div>
+        <div id="emptyState" class="empty-state" style="display:none">
+          <svg viewBox="0 0 120 120" width="96" height="96">
+            <circle cx="60" cy="60" r="56" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="6 8"/>
+            <rect x="34" y="44" width="52" height="38" rx="6" fill="none" stroke="var(--text-tertiary)" stroke-width="2.5"/>
+            <path d="M34 56h52" stroke="var(--text-tertiary)" stroke-width="2.5"/>
+            <path d="M46 44v-6a6 6 0 016-6h16a6 6 0 016 6v6" fill="none" stroke="var(--text-tertiary)" stroke-width="2.5"/>
+            <circle cx="60" cy="68" r="5" fill="var(--accent)"/>
+          </svg>
+          <h3>No expenses yet</h3>
+          <p>Start tracking your spending by adding your first expense.</p>
+          <button class="btn btn-primary" id="emptyAddBtn">Add your first expense</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- BUDGET ---------- -->
+    <section class="view" id="view-budget">
+      <div class="view-head">
+        <div>
+          <h1>Budget</h1>
+          <p class="subtle">Set a monthly ceiling and keep an eye on it.</p>
+        </div>
+      </div>
+
+      <div class="dash-lower">
+        <div class="card budget-card">
+          <div class="budget-card-head">
+            <h3>This month</h3>
+            <span class="pill" id="budgetPill2">On track</span>
+          </div>
+          <div class="budget-ring-wrap">
+            <svg viewBox="0 0 140 140" class="budget-ring">
+              <circle cx="70" cy="70" r="58" class="ring-track"/>
+              <circle cx="70" cy="70" r="58" class="ring-fill" id="ringFill2"/>
+            </svg>
+            <div class="budget-ring-center">
+              <div class="ring-pct" id="ringPct2">0%</div>
+              <div class="ring-label">used</div>
+            </div>
+          </div>
+          <div class="budget-figures mono">
+            <span id="budgetSpent2">₹0</span>
+            <span class="subtle">/</span>
+            <span id="budgetLimit2">₹20,000</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px">Set monthly budget</h3>
+          <div class="form-field">
+            <label>Monthly limit (₹)</label>
+            <div class="input-with-icon">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="budgetInput" min="0" step="500" placeholder="20000">
+            </div>
+          </div>
+          <button class="btn btn-primary" id="saveBudgetBtn" style="margin-top:14px">Save budget</button>
+          <p class="subtle small" style="margin-top:14px">A warning colour kicks in automatically once you pass 90% of this limit.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3 style="margin-bottom:16px">Budget by category</h3>
+        <div id="categoryBreakdown" class="category-breakdown"></div>
+      </div>
+
+      <div class="card monthly-history-card">
+        <div class="budget-card-head">
+          <div>
+            <h3>Monthly expense history</h3>
+            <p class="subtle small">Track how much you spend each month.</p>
+          </div>
+        </div>
+        <div id="monthlyHistory" class="monthly-history"></div>
+      </div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <div>
+          <h1>Settings</h1>
+          <p class="subtle">Tune the app to your liking.</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:520px">
+        <div class="settings-row">
+          <div>
+            <div class="settings-title">Appearance</div>
+            <div class="subtle small">Switch between light and dark mode.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="settingsThemeBtn">Toggle theme</button>
+        </div>
+        <div class="divider"></div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-title">API base URL</div>
+            <div class="subtle small">Where the backend is running.</div>
+          </div>
+          <input type="text" id="apiBaseInput" class="filter-field" style="width:220px" value="http://localhost:8000">
+        </div>
+        <div class="divider"></div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-title">Clear all expenses</div>
+            <div class="subtle small">This permanently deletes every expense.</div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="clearAllBtn">Clear data</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ EXPENSE FORM MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal card" id="expenseModal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add expense</h3>
+      <button class="icon-btn" id="modalClose">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="expenseForm">
+      <input type="hidden" id="editId">
+      <div class="form-field">
+        <label>Title</label>
+        <div class="input-with-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.7" fill="none" rx="2"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input type="text" id="fieldTitle" placeholder="e.g. Grocery run" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Amount (₹)</label>
+          <div class="input-with-icon">
+            <span class="input-prefix">₹</span>
+            <input type="number" id="fieldAmount" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6-5.6-3-5.6 3 1.1-6L3 8.9 9 8z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+            <select id="fieldCategory" required>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Bills">Bills</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Travel">Travel</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Date</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input type="date" id="fieldDate" required>
+          </div>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Notes (optional)</label>
+        <div class="input-with-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 19l1.5-4.5L16 4l3 3-10.5 10.5L4 19z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          <input type="text" id="fieldNotes" placeholder="Add a note…">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="clearFormBtn">Clear</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Add expense</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>

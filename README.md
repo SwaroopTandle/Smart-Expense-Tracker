@@ -71,33 +71,6 @@ Built entirely with **Python**, **FastAPI**, **HTML**, **CSS**, and **JavaScript
 
 - JSON File Storage
 
----
-
-## 📂 Project Structure
-
-```text
-SmartExpenseTracker/
-│
-├── README.md
-├── AI_NOTES.md
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-│
-├── src/
-│   ├── main.py
-│   ├── data/
-│   ├── static/
-│   └── templates/
-│
-└── tests/
-    ├── conftest.py
-    ├── test_api.py
-    ├── test_expenses.py
-    └── test_budget.py
-```
-
----
 
 ## 🚀 Getting Started
 
